@@ -1,0 +1,31 @@
+extends layout
+
+block content
+  h1= title
+  if apiKey && projectId
+    form#login(data-api-key=apiKey, data-project-id=projectId, method='post', hidden)
+      h2 Entrar
+      label(for='email') E-mail
+      input#email(type='email', name='email', autocomplete='username', required)
+      label(for='senha') Senha
+      input#senha(type='password', name='senha', autocomplete='current-password', required)
+      button(type='submit') Entrar
+    p#estado-login(role='status') Carregando login…
+    section#catalogo(hidden)
+      p
+        span#usuario
+        button#sair(type='button') Sair
+      form#busca-jogos
+        label(for='nome-jogo') Nome do jogo
+        input#nome-jogo(type='search', name='nome', maxlength='100')
+        button(type='submit') Pesquisar
+      p#estado-busca(role='status')
+      ul#resultados-jogos
+    script(src='/firebase-sdk/firebase-app.js', defer)
+    script(src='/firebase-sdk/firebase-auth.js', defer)
+    script(src='/javascripts/busca-jogos.js', defer)
+  else
+    p(role='status') Login indisponível. Configure o Firebase no servidor.
+  ul
+    li
+      a(href='/health') Verificar API

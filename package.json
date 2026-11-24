@@ -1,0 +1,26 @@
+{
+  "name": "sd-games-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env ./bin/www",
+    "dev": "node --watch --env-file-if-exists=.env ./bin/www",
+    "teste:banco": "node --env-file-if-exists=.env tools/teste-banco.js"
+  },
+  "dependencies": {
+    "cookie-parser": "~1.4.4",
+    "cors": "^2.8.5",
+    "debug": "~2.6.9",
+    "express": "~4.16.1",
+    "firebase": "^12.19.0",
+    "firebase-admin": "^14.5.1",
+    "http-errors": "~1.6.3",
+    "jade": "~1.11.0",
+    "morgan": "~1.9.1",
+    "oracledb": "^26.0.0"
+  },
+  "engines": {
+    "node": ">=22.9"
+  }
+}

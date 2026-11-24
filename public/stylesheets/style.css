@@ -1,0 +1,47 @@
+body {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+
+#busca-jogos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+
+#busca-jogos input,
+#busca-jogos button,
+#login input,
+#login button,
+#sair {
+  font: inherit;
+  padding: .5rem;
+}
+
+#login label,
+#login button {
+  display: block;
+  margin-top: .75rem;
+}
+
+#usuario {
+  margin-right: .5rem;
+}
+
+#resultados-jogos {
+  padding: 0;
+  list-style: none;
+}
+
+#resultados-jogos li {
+  border-bottom: 1px solid #ddd;
+  padding: .5rem 0;
+  line-height: 1.5;
+}
+
+a {
+  color: #00B7FF;
+}

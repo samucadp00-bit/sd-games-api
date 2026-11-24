@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      ORACLE_WALLET_DIR: /wallet
+    volumes:
+      - type: bind
+        source: ${ORACLE_WALLET_DIR:?Configure a Wallet no .env}
+        target: /wallet
+        read_only: true
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"

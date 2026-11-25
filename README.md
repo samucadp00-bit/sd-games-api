@@ -25,3 +25,11 @@ Para executar a API em Docker com o mesmo .env e a Wallet local, use docker comp
 3. Em **Environment**, copie do `.env` local os valores de `ORACLE_USER`, `ORACLE_PASSWORD`, `ORACLE_CONNECT_STRING`, `ORACLE_WALLET_PASSWORD`, `FIREBASE_API_KEY` e `FIREBASE_PROJECT_ID`. Defina `ORACLE_WALLET_DIR` como `/etc/secrets`. Configure `API_KEY` se usar as rotas protegidas por essa chave.
 4. Em **Secret Files**, crie `ewallet.pem` e `tnsnames.ora` e cole o conteúdo de cada arquivo da Wallet no campo correspondente. O Render disponibiliza os dois arquivos em `/etc/secrets` quando o container inicia.
 5. Faça o deploy. Abra `/health`, depois entre na página inicial com uma conta do Firebase e busque um jogo para testar a conexão com o Oracle.
+
+## Gerenciar jogos
+
+Em **Firebase Console → Authentication → Users**, copie o UID de cada conta administradora. Crie `FIREBASE_ADMIN_UIDS` no `.env` local e, para produção, no painel do Render. Separe vários UIDs com vírgulas. Reinicie ou faça um novo deploy. Depois de entrar com uma dessas contas, a página mostra **Novo jogo** e, nos resultados, **Editar** e **Excluir**.
+
+A API aceita o token do Firebase como Bearer. Qualquer conta autenticada pode consultar `GET /produtos` e `GET /produtos/:id`. Administradores também podem consultar `GET /produtos/categorias`, cadastrar com `POST /produtos`, editar com `PUT /produtos/:id` e excluir com `DELETE /produtos/:id`.
+
+O JSON de cadastro e edição recebe `nome`, `descricao`, `plataforma`, `dataLancamento` no formato `AAAA-MM-DD`, `preco` numérico, `ativo` booleano e `categoriaId` numérico. Descrição e plataforma podem ser strings vazias.

@@ -17,9 +17,30 @@ block content
         button#sair(type='button') Sair
       form#busca-jogos
         label(for='nome-jogo') Nome do jogo
-        input#nome-jogo(type='search', name='nome', maxlength='100')
+        input#nome-jogo(type='search', name='nome', maxlength='100', placeholder='Em branco: todos os jogos')
         button(type='submit') Pesquisar
       p#estado-busca(role='status')
+      button#novo-jogo(type='button', hidden) Novo jogo
+      p#estado-cadastro(role='status')
+      form#edicao-jogo(hidden)
+        h2#titulo-edicao Novo jogo
+        label(for='edicao-nome') Nome
+        input#edicao-nome(name='nome', maxlength='100', required)
+        label(for='edicao-descricao') Descrição
+        textarea#edicao-descricao(name='descricao', maxlength='10000')
+        label(for='edicao-plataforma') Plataforma
+        input#edicao-plataforma(name='plataforma', maxlength='200')
+        label(for='edicao-lancamento') Data de lançamento
+        input#edicao-lancamento(type='date', name='dataLancamento', min='1000-01-01', max='9999-12-31', required)
+        label(for='edicao-preco') Preço
+        input#edicao-preco(type='number', name='preco', min='0', max='99999999.99', step='0.01', required)
+        label(for='edicao-categoria') Gênero
+        select#edicao-categoria(name='categoriaId', required)
+        label
+          input(type='checkbox', name='ativo', checked)
+          |  Ativo
+        button(type='submit') Salvar
+        button#cancelar-edicao(type='button') Cancelar
       ul#resultados-jogos
     script(src='/firebase-sdk/firebase-app.js', defer)
     script(src='/firebase-sdk/firebase-auth.js', defer)

@@ -1,6 +1,11 @@
 import oracledb from 'oracledb';
 
 export async function consultar(sql, opcoes = {}, parametros = {}) {
+  const resultado = await executar(sql, opcoes, parametros);
+  return resultado.rows;
+}
+
+export async function executar(sql, opcoes = {}, parametros = {}) {
   const { ORACLE_USER: user, ORACLE_PASSWORD: password, ORACLE_CONNECT_STRING: connectString,
     ORACLE_WALLET_DIR: walletLocation, ORACLE_WALLET_PASSWORD: walletPassword } = process.env;
   if (!user || !password || !connectString || !walletLocation || !walletPassword) {
@@ -10,8 +15,7 @@ export async function consultar(sql, opcoes = {}, parametros = {}) {
     user, password, connectString, configDir: walletLocation, walletLocation, walletPassword
   });
   try {
-    const resultado = await conexao.execute(sql, parametros, { outFormat: oracledb.OUT_FORMAT_OBJECT, ...opcoes });
-    return resultado.rows;
+    return await conexao.execute(sql, parametros, { outFormat: oracledb.OUT_FORMAT_OBJECT, ...opcoes });
   } finally {
     await conexao.close();
   }

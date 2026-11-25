@@ -22,7 +22,7 @@ export async function firebaseAuthMiddleware(req, res, next) {
 
   try {
     const app = getAdminApps()[0] || initializeAdminApp({ projectId });
-    await getAdminAuth(app).verifyIdToken(token);
+    req.usuarioFirebase = await getAdminAuth(app).verifyIdToken(token);
   } catch (erro) {
     if (['auth/argument-error', 'auth/invalid-id-token', 'auth/id-token-expired'].includes(erro.code)) {
       return res.status(401).json({ erro: 'Sessão inválida ou expirada' });

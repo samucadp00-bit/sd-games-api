@@ -14,7 +14,7 @@ Abra http://localhost:3000 para a página inicial e /health para o estado do ser
 
 Para habilitar o login, ative E-mail/senha em Authentication no Firebase Console e preencha FIREBASE_API_KEY e FIREBASE_PROJECT_ID no .env com os valores da configuração do app Web desse projeto. Reinicie o servidor e entre na página inicial com uma conta desse projeto. Você pode criar uma conta de teste na aba Users do Firebase Console.
 
-O cadastro opcional POST /users recebe email e senha no JSON e a chave API_KEY no cabeçalho api_key. Para consultar GET /produtos, envie um ID token do Firebase no cabeçalho Authorization no formato Bearer <token>. A página inicial faz isso automaticamente após o login. As consultas de jogos usam o Oracle.
+Para consultar GET /produtos, envie um ID token do Firebase no cabeçalho Authorization no formato Bearer <token>. A página inicial faz isso automaticamente após o login. As consultas de jogos usam o Oracle.
 
 Para executar a API em Docker com o mesmo .env e a Wallet local, use docker compose up --build.
 
